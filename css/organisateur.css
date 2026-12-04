@@ -977,7 +977,7 @@ button { font-family: var(--font-display); cursor: pointer; }
     display: block;
     font-family: var(--font-display);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 500;
     color: #000000;
     text-transform: none;
     letter-spacing: 0.6px;
@@ -2616,6 +2616,10 @@ body { padding-top: 74px !important; }
     gap: 8px;
     cursor: pointer;
     text-decoration: none;
+}
+.auth-link-text {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .back-arrow {
