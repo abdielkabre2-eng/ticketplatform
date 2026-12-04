@@ -64,8 +64,8 @@
     --border-gold-strong: rgba(217,119,6,0.40);
     --border-light: rgba(0,0,0,0.06);
 
-    --font-display: 'Sora', sans-serif;
-    --font-body: 'DM Sans', sans-serif;
+    --font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 /* ============================================
@@ -146,7 +146,7 @@ body > * { position: relative; z-index: 1; }
 }
 
 .brand-title {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-body);
     font-size: 22px;
     font-weight: 800;
     letter-spacing: -0.6px;
@@ -164,7 +164,7 @@ body > * { position: relative; z-index: 1; }
     border-radius: 999px;
     background: #fafaf9;
     color: #44464e;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-body);
     font-size: 10.5px;
     font-weight: 700;
     white-space: nowrap;
