@@ -65,7 +65,8 @@ img{max-width:100%}button,input,select{font-family:inherit}button{-webkit-tap-hi
 .card-desc{margin-top:4px;color:var(--muted);font-size:12.5px;line-height:1.55}
 .poster{--poster-ratio:21/20;aspect-ratio:var(--poster-ratio);position:relative;overflow:hidden;background:linear-gradient(145deg,#eeeae1,#f7f6f3);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);line-height:0}
 .poster::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.02) 0%,rgba(0,0,0,0) 55%,rgba(0,0,0,.08) 100%)}
-.poster img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s var(--ease)}
+.poster::before{content:"";position:absolute;inset:-24px;background:var(--poster-src) center/cover no-repeat;filter:blur(22px) saturate(1.1);opacity:.55;pointer-events:none}
+.poster img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .6s var(--ease)}
 .poster:hover img{transform:scale(1.015)}
 .info-card{padding:22px}
 .event-head{padding:6px 0 2px;text-align:center;animation:fadeUp .45s var(--ease) both}
@@ -920,6 +921,11 @@ let apercuUrl = null;
 let derniereSignatureAchat = '';
 let intervalMiseAJourAchatDemarre = false;
 
+/* Fond flouté de l'affiche : remplit le cadre à ratio fixe sans jamais recadrer ni déformer l'image */
+function definirFondAffiche(el, url) {
+if (!el || !url) return;
+el.style.setProperty('--poster-src', 'url("' + String(url).replace(/["\\\n\r]/g, encodeURIComponent) + '")');
+}
 function esc(valeur) {
 return String(valeur == null ? '' : valeur).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -1300,6 +1306,7 @@ ${colonneEtapes}
 </div>
 </div>`;
 
+definirFondAffiche(container.querySelector('.poster'), ev.affiche_url);
 const posterImage = container.querySelector('.poster img');
 if (posterImage) {
 posterImage.addEventListener('error', function() {
@@ -1568,7 +1575,7 @@ btnValider.style.opacity = '0.6';
 const infosEl = document.getElementById('infosEvenementEl');
 if (infosEl) infosEl.innerHTML = htmlInfosEvenement(ev);
 const posterImgEl = document.getElementById('posterImgEl');
-if (posterImgEl && ev.affiche_url && posterImgEl.getAttribute('src') !== ev.affiche_url) posterImgEl.src = ev.affiche_url;
+if (posterImgEl && ev.affiche_url && posterImgEl.getAttribute('src') !== ev.affiche_url) { posterImgEl.src = ev.affiche_url; definirFondAffiche(posterImgEl.parentNode, ev.affiche_url); }
 const maj = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
 const listeCatEl = document.getElementById('listeCategoriesEl');
 if (listeCatEl) listeCatEl.innerHTML = htmlLignesCategories(ev);
